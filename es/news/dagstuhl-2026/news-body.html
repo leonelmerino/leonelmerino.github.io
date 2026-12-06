@@ -1,0 +1,241 @@
+<style>
+  main h1 { font-size: 1.15rem; font-weight: 700; padding-bottom: .3rem; border-bottom: 1px solid var(--border); margin-bottom: .4rem; }
+  main h2 { font-size: 1rem; font-weight: 700; margin: 1.8rem 0 .5rem; padding-bottom: .25rem; border-bottom: 1px solid var(--border); }
+  main p  { font-size: .95rem; line-height: 1.75; margin-bottom: .85rem; color: var(--dark); }
+  main a  { color: var(--blue); }
+
+  .article-meta {
+    font-size: .82rem; color: var(--muted); margin-bottom: 1.4rem;
+    display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: center;
+  }
+  .article-meta .meta-tag {
+    background: #edf2ff; color: #3b5bdb; font-size: .75rem; font-weight: 600;
+    padding: .15rem .5rem; border-radius: 3px; letter-spacing: .04em; text-transform: uppercase;
+  }
+
+  .news-gallery {
+    display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: .8rem 0 1.2rem;
+  }
+  .news-gallery.cols-1 { grid-template-columns: 1fr; }
+  .news-gallery.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  figure.news-fig { margin: 0; }
+  figure.news-fig img { width: 100%; border-radius: 5px; display: block; box-shadow: 0 1px 5px rgba(0,0,0,.10); }
+  figure.news-fig figcaption { font-size: .78rem; color: var(--muted); margin-top: .35rem; line-height: 1.45; }
+
+  .news-back {
+    font-size: .82rem; color: var(--muted); margin-bottom: 1.5rem; display: block;
+  }
+  .news-back a { color: var(--muted); }
+  .news-back a:hover { color: var(--blue); }
+
+  .cc-note {
+    font-size: .75rem; color: var(--muted); margin-top: .25rem;
+    font-style: italic; line-height: 1.4;
+  }
+
+  @media (max-width: 640px) {
+    .news-gallery { grid-template-columns: 1fr; }
+    .news-gallery.cols-3 { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+
+<main>
+  <p class="news-back"><a href="../">← Todas las noticias</a></p>
+
+  <h1>Seminario Dagstuhl 26492 — Apoyo al aprendizaje continuo en ingeniería de software</h1>
+
+  <div class="article-meta">
+    <span>29 de noviembre – 4 de diciembre de 2026 — Wadern, Alemania</span>
+    <span class="meta-tag">Dagstuhl</span>
+    <span class="meta-tag">Ingeniería de Software</span>
+    <span class="meta-tag">XR</span>
+    <span class="meta-tag">Invitado</span>
+  </div>
+
+  <p>
+    El Prof. Merino participó en el
+    <a href="https://www.dagstuhl.de/26492" target="_blank" rel="noopener">Seminario Dagstuhl 26492</a>
+    — <em>"Supporting Software Engineers in Lifelong Learning"</em> —
+    celebrado en Schloss Dagstuhl – Leibniz Center for Informatics, Wadern, Alemania,
+    del 29 de noviembre al 4 de diciembre de 2026.
+    El seminario fue organizado por Sebastian Baltes, Fabian Beck, Paige Rodeghero y Bonita Sharif,
+    y reunió a investigadores de ingeniería de software, interacción humano-computador y educación
+    en ciencias de la computación para explorar cómo los desarrolladores aprenden — y siguen aprendiendo —
+    en una era de herramientas de desarrollo asistidas por inteligencia artificial.
+  </p>
+
+  <p>
+    El formato Dagstuhl — inspirado en la tradición de los seminarios residenciales de élite —
+    reúne a un grupo selecto de investigadores invitados durante una semana de discusión intensa,
+    libre de las presiones habituales de las conferencias. La pregunta central del seminario fue:
+    ¿qué aprenden realmente los desarrolladores cuando las herramientas de IA entregan respuestas
+    de inmediato, y cómo puede la comunidad apoyar un aprendizaje continuo y significativo?
+  </p>
+
+  <div class="news-gallery cols-1">
+    <figure class="news-fig">
+      <img src="/images/news/dagstuhl-2026/dagstuhl-group-official.jpg"
+           alt="Foto grupal de los participantes del Seminario Dagstuhl 26492 en los escalones del Schloss Dagstuhl" />
+      <figcaption>
+        Participantes del Seminario Dagstuhl 26492 en los escalones del Schloss Dagstuhl.
+      </figcaption>
+      <p class="cc-note">Foto © Schloss Dagstuhl – LZI GmbH, licencia Creative Commons CC BY-NC-ND.</p>
+    </figure>
+  </div>
+
+  <h2>Charla de provocación: Generar es barato, comprender no</h2>
+
+  <p>
+    El lunes 30 de noviembre, el Prof. Merino presentó una charla de provocación durante la sesión
+    inaugural: <em>"Generating Is Cheap, Understanding Is Not: Visualization, XR, and What Developers
+    Must Keep Learning."</em>
+    La charla argumentó que, si bien la IA generativa ha abaratado el código, las explicaciones e
+    incluso las visualizaciones, comprender no se ha vuelto más barato — y el aprendizaje parte de
+    la comprensión. Los desarrolladores que supervisan agentes a través de atajos (confiar en el plan,
+    confiar en que los tests pasan) acumulan respuestas en lugar de construir modelos mentales.
+  </p>
+
+  <p>
+    La charla se apoyó en dos campos que rara vez aparecen en esta discusión: la visualización de
+    software — que permite al ojo detectar de un vistazo lo que la lectura debe buscar — y la
+    realidad extendida, que da al código un lugar en el espacio físico, y el espacio puede ayudar
+    a recordar. La pregunta central planteada al público:
+    <em>"Si la IA explica código a pedido y los agentes escriben código que nadie ha leído,
+    ¿los desarrolladores siguen construyendo modelos mentales, o solo coleccionan respuestas?"</em>
+  </p>
+
+  <div class="news-gallery">
+    <figure class="news-fig">
+      <img src="/images/news/dagstuhl-2026/dagstuhl-talk-slide.jpg"
+           alt="Lámina de la charla de provocación 'Generating Is Cheap, Understanding Is Not' en Dagstuhl 26492" />
+      <figcaption>
+        Una lámina de la charla de provocación: "Supervisar no es comprender" —
+        acumular respuestas vs. construir un modelo mental.
+      </figcaption>
+    </figure>
+    <figure class="news-fig">
+      <img src="/images/news/dagstuhl-2026/dagstuhl-talk-visionpro.jpg"
+           alt="Prof. Merino demostrando Agent Atlas en Apple Vision Pro en el Seminario Dagstuhl 26492" />
+      <figcaption>
+        Demo en vivo de Agent Atlas en Apple Vision Pro: una visualización de ciudad de código que
+        muestra a los agentes de Claude Code construyendo el repositorio, con la pantalla espejada al
+        proyector para la audiencia.
+      </figcaption>
+    </figure>
+  </div>
+
+  <p>
+    La charla incluyó una demo en vivo de 3 minutos de
+    <a href="https://github.com/leonelmerino/atlas" target="_blank" rel="noopener">Agent Atlas</a>,
+    una visualización de ciudad de código que corre en Apple Vision Pro y muestra a los agentes de
+    Claude Code construyendo el propio repositorio de Atlas — ubicando qué hacen y el razonamiento
+    detrás de sus acciones sobre el código que tocan. La demo planteó si este tipo de representación
+    espacial e inmersiva ayuda a los desarrolladores a retener lo que comprenden de un sistema
+    construido por IA.
+  </p>
+
+  <h2>Sesión práctica: Spectra — Trazabilidad en desarrollo guiado por especificación</h2>
+
+  <p>
+    El miércoles 2 de diciembre, el Prof. Merino co-facilitó una sesión práctica con
+    <a href="https://gsyc.urjc.es/~grex/" target="_blank" rel="noopener">Gregorio Robles</a>
+    (Universidad Rey Juan Carlos) sobre
+    <a href="https://leonelmerino.github.io/spectra" target="_blank" rel="noopener">Spectra</a>:
+    una herramienta que corre en el navegador para la trazabilidad en el desarrollo guiado por
+    especificación. Spectra toma un repositorio cuya especificación fue escrita antes del código
+    (constitución, especificaciones de funcionalidades, planes y tareas) y construye un grafo de
+    trazabilidad que conecta cada requisito con el código que un agente de IA construyó a partir de él —
+    con enlaces explícitos, derivados e inferidos, cada uno con su evidencia hasta el nivel de línea.
+  </p>
+
+  <p>
+    La sesión recorrió tres hallazgos concretos del propio repositorio de Spectra:
+    una funcionalidad cancelada que seguía leyéndose como trabajo inacabado y distorsionaba todas
+    las métricas; 26 requisitos que llegaban al código pero sin prueba, en su mayoría restricciones
+    no funcionales; y un componente compartido usado por 11 archivos al que nunca llegó ninguna tarea,
+    historia de usuario ni requisito. La lección central: las especificaciones se desvían, y verlas
+    junto al código revela dónde.
+  </p>
+
+  <div class="news-gallery">
+    <figure class="news-fig">
+      <img src="/images/news/dagstuhl-2026/dagstuhl-seminar-room.jpg"
+           alt="Participantes asistiendo a una sesión plenaria en el Seminario Dagstuhl 26492" />
+      <figcaption>
+        Una sesión plenaria en la sala principal del Schloss Dagstuhl.
+      </figcaption>
+    </figure>
+    <figure class="news-fig">
+      <img src="/images/news/dagstuhl-2026/dagstuhl-breakout.jpg"
+           alt="Grupo de trabajo pequeño en sesión de breakout durante el Seminario Dagstuhl 26492" />
+      <figcaption>
+        Grupos de trabajo en acción — el formato Dagstuhl dedica la mayor parte de la semana a
+        discusiones en grupos pequeños que convergen en preguntas de investigación compartidas.
+      </figcaption>
+    </figure>
+  </div>
+
+  <h2>Excursión a Trier</h2>
+
+  <p>
+    El miércoles por la tarde, los participantes viajaron en autobús hasta Trier — la ciudad más
+    antigua de Alemania y Patrimonio de la Humanidad de la UNESCO — para un recorrido guiado,
+    seguido de tiempo libre en el mercado navideño y una cena grupal en Das Weinhaus. La excursión
+    ofreció un cambio de ambiente bienvenido y la oportunidad de conversar fuera de las salas de
+    seminario.
+  </p>
+
+  <div class="news-gallery">
+    <figure class="news-fig">
+      <img src="/images/news/dagstuhl-2026/dagstuhl-porta-nigra.jpg"
+           alt="Foto grupal de los participantes del Dagstuhl 26492 frente a la Porta Nigra, Trier, Alemania" />
+      <figcaption>
+        Participantes frente a la Porta Nigra, la emblemática puerta romana de Trier (siglos I-II d. C.).
+      </figcaption>
+    </figure>
+    <figure class="news-fig">
+      <img src="/images/news/dagstuhl-2026/dagstuhl-christmas-market.jpg"
+           alt="Dos participantes en el mercado navideño de Trier durante la excursión de Dagstuhl" />
+      <figcaption>
+        Un momento en el mercado navideño de Trier — Glühwein y buenas conversaciones al final
+        de un día productivo.
+      </figcaption>
+    </figure>
+  </div>
+
+  <h2>El lugar</h2>
+
+  <p>
+    Schloss Dagstuhl se encuentra en el paisaje boscoso del Saarland, cerca de Wadern, con un
+    entorno residencial diseñado para mantener a los investigadores concentrados y en conversación
+    desde la mañana hasta la noche. La niebla de diciembre que cubría los alrededores cada mañana
+    le dio a la semana una atmósfera tranquila y contemplativa, muy acorde con el tono reflexivo
+    del seminario.
+  </p>
+
+  <div class="news-gallery">
+    <figure class="news-fig">
+      <img src="/images/news/dagstuhl-2026/dagstuhl-building.jpg"
+           alt="Edificio residencial de Dagstuhl visto desde arriba, rodeado de árboles en diciembre" />
+      <figcaption>
+        Uno de los edificios residenciales del Dagstuhl, visto desde los pisos superiores en una
+        mañana de diciembre con niebla.
+      </figcaption>
+    </figure>
+    <figure class="news-fig">
+      <img src="/images/news/dagstuhl-2026/dagstuhl-grounds.jpg"
+           alt="Camino neblinoso en los jardines del Schloss Dagstuhl en diciembre de 2026" />
+      <figcaption>
+        Los jardines del Dagstuhl en una tarde de diciembre con niebla.
+      </figcaption>
+    </figure>
+  </div>
+
+  <p>
+    Fue una semana de conversaciones que empujan la investigación hacia lugares que no alcanzaría
+    sola. El formato Dagstuhl sigue siendo uno de los entornos intelectualmente más generativos de
+    las ciencias de la computación — y esta edición no fue la excepción.
+  </p>
+
+</main>
