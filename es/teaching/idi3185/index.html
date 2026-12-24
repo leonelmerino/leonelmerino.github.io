@@ -87,7 +87,7 @@
     Promise.all([
       loadComponent('../../navbar.html',   'navbar-slot'),
       loadComponent('../../sidebar.html',  'sidebar-slot'),
-      loadComponent('idi3185-body.html',   'body-slot'),
+      loadComponent('idi3185-body.html?v=2', 'body-slot'),
     ]).then(() => {
       const nav = document.querySelector('nav');
       const toggle = document.querySelector('.nav-toggle');
