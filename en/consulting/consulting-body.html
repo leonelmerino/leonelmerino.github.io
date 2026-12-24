@@ -1,0 +1,75 @@
+<style>
+main h1 { font-size: 1.15rem; font-weight: 700; padding-bottom: .3rem; border-bottom: 1px solid var(--border); margin-bottom: 1rem; }
+main h2 { font-size: 1.15rem; font-weight: 700; margin: 2.25rem 0 .9rem; padding-bottom: .3rem; border-bottom: 1px solid var(--border); }
+main p  { font-size: .95rem; line-height: 1.7; margin-bottom: .85rem; color: var(--dark); }
+.cs-headline { font-size: 1.6rem; font-weight: 700; line-height: 1.25; margin-bottom: .75rem; }
+.cs-btn { display: inline-block; background: var(--blue); color: #fff; border-radius: 6px; padding: .5rem 1rem; font-size: .9rem; font-weight: 600; margin-bottom: 1.25rem; }
+.cs-btn:hover { color: #fff; text-decoration: none; opacity: .85; }
+.cs-media { width: 100%; display: block; border-radius: 10px; background: #000; }
+.cs-cap { font-size: .8rem !important; color: var(--muted) !important; margin-top: .4rem; }
+.cs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.cs-card { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.cs-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
+.cs-card div { padding: .85rem 1rem; }
+.cs-card h3 { font-size: .96rem; margin-bottom: .35rem; }
+.cs-card p { font-size: .87rem; line-height: 1.6; margin: 0; }
+.cs-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; }
+.cs-step { background: #f0f7ff; border-radius: 8px; padding: .75rem; font-size: .84rem; line-height: 1.55; }
+.cs-step strong { display: block; color: var(--blue); }
+.cs-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin-bottom: .85rem; }
+.cs-shots img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; display: block; }
+.cs-contact { background: #f6f8fa; border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem 1.25rem; margin-top: 2.25rem; }
+.cs-contact h2 { margin-top: 0; }
+.cs-contact p:last-child { margin: 0; }
+@media (max-width: 680px) { .cs-grid, .cs-steps { grid-template-columns: 1fr; } .cs-shots { grid-template-columns: 1fr 1fr; } }
+</style>
+
+<main>
+  <h1>Consulting</h1>
+  <p class="cs-headline">Software development for organisations, through DICTUC</p>
+  <p>At the PROG unit we design, build and evaluate software tailored to each problem: from web, mobile and desktop applications to extended reality, sensors and real-time data. We work with companies and institutions through DICTUC, the engineering services company of the Pontificia Universidad Católica de Chile.</p>
+  <a class="cs-btn" href="mailto:leonel.merino@uc.cl,leonel.merino@dictuc.cl">Tell us about your project</a>
+  <video class="cs-media" autoplay muted loop playsinline controls poster="/images/consulting/waves-model.jpg">
+    <source src="/images/consulting/waves.mp4" type="video/mp4" />
+  </video>
+  <p class="cs-cap">Augmented reality app for learning about waves and coastal risk at the UC Coastal Marine Research Station (ECIM). Screen recordings of the prototype in development.</p>
+
+  <h2>What we do</h2>
+  <div class="cs-grid">
+    <div class="cs-card"><img src="/images/consulting/waves-site.jpg" alt="Custom cross-platform software" /><div><h3>Custom cross-platform software</h3><p>Web, mobile and desktop applications, with their documentation and source code.</p></div></div>
+    <div class="cs-card"><img src="/images/consulting/collab-tracking.jpg" alt="Extended reality and simulation" /><div><h3>Extended reality and simulation</h3><p>Virtual, augmented and mixed reality for immersive training, prototyping and digital twins, including multi-user experiences.</p></div></div>
+    <div class="cs-card"><img src="/images/consulting/collab-sensors.jpg" alt="Sensors and real time" /><div><h3>Sensors and real time</h3><p>Integration of biometric sensors and eye tracking, low-latency networking and data visualisation.</p></div></div>
+    <div class="cs-card"><img src="/images/consulting/collab-session.jpg" alt="Evaluation and diagnosis" /><div><h3>Evaluation and diagnosis</h3><p>Usability, user experience and cognitive load studies, and diagnosis of performance or stability problems.</p></div></div>
+  </div>
+
+  <h2>How we work</h2>
+  <div class="cs-steps">
+    <div class="cs-step"><strong>1. Understand</strong>The problem, its users and its constraints.</div>
+    <div class="cs-step"><strong>2. Prototype</strong>Iterative cycles you can try early.</div>
+    <div class="cs-step"><strong>3. Validate</strong>Tests with users and technical measurements.</div>
+    <div class="cs-step"><strong>4. Deliver</strong>Software, code and documentation.</div>
+  </div>
+  <p class="cs-cap">A functional prototype or minimum viable product typically takes 4 to 12 weeks, depending on scope.</p>
+
+  <h2>Examples of our work</h2>
+  <h3>Waves in augmented reality</h3>
+  <p>Teams visit the research station with an iPad: they measure real waves, then explore how wind builds a sea on an augmented reality model. A UC research project on coastal science communication and rip current safety.</p>
+  <img class="cs-media" src="/images/consulting/waves-model.jpg" alt="Waves in augmented reality" />
+
+  <h3 style="margin-top:1.5rem">Multi-user XR collaboration</h3>
+  <p>A research prototype where several people share a virtual environment, manipulate physical objects with their hands and are observed through eye tracking, body tracking and physiological sensors. Developed with Diego Cosmelli (UC). <a href="/en/software/xr-collaboration-proto2/">See the technical project →</a></p>
+  <div class="cs-shots">
+    <img src="/images/consulting/collab-tracking.jpg" alt="Multi-user XR collaboration" />
+    <img src="/images/consulting/collab-session.jpg" alt="Multi-user XR collaboration" />
+    <img src="/images/consulting/collab-infrastructure.jpg" alt="Multi-user XR collaboration" />
+  </div>
+
+  <h2>Experience and equipment</h2>
+  <p>More than 20 years in software engineering, including projects for Entel, Telefónica, BankBoston and Sonda, combined with internationally awarded research in software visualisation and extended reality.</p>
+  <p>We have Apple Vision Pro, Meta Quest, HTC Vive and HoloLens headsets, physiological and motion sensors, eye tracking and haptic gloves.</p>
+
+  <div class="cs-contact">
+    <h2>Contact</h2>
+    <p>The PROG unit is led by Prof. Leonel Merino. Write to us at <a href="mailto:leonel.merino@uc.cl">leonel.merino@uc.cl</a> · <a href="mailto:leonel.merino@dictuc.cl">leonel.merino@dictuc.cl</a></p>
+  </div>
+</main>
