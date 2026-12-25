@@ -25,7 +25,9 @@
       var saved = localStorage.getItem('preferred-lang');
       var lang  = saved || (navigator.language || navigator.userLanguage || 'en');
       var dest  = lang.toLowerCase().startsWith('es') ? '/es/' : '/en/';
-      location.replace(dest);
+      // Keep the real origin of the visit for the statistics (see stats.js).
+      try { sessionStorage.setItem('entry-ref', document.referrer); } catch (e) {}
+      location.replace(dest + location.search + location.hash);
     })();
   </script>
 </body>
