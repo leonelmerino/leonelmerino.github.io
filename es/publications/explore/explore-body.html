@@ -1,0 +1,39 @@
+<main id="pubmap">
+  <p><a href="/es/publications/">← Lista de publicaciones</a></p>
+  <h1>Temas y colaboración</h1>
+  <p>En qué he trabajado, y con quién, desde 2014. Toca un artículo, un tema o un autor para ver sus publicaciones.</p>
+  <div class="controls">
+    <label>Desde <input type="range" id="from"> <output id="from-out"></output></label>
+    <label>Hasta <input type="range" id="to"> <output id="to-out"></output></label>
+    <button id="play">▶ Ver evolución</button>
+    <select id="theme" aria-label="Tema"><option value="">Todos los temas</option></select>
+    <label><input type="checkbox" id="students"> Con estudiantes</label>
+    <input type="search" id="search" placeholder="Buscar autor o título" aria-label="Buscar autor o título">
+    <button id="reset">Limpiar</button>
+  </div>
+
+  <h2>Temas en el tiempo</h2>
+  <p class="legend">
+    <span><i class="sq" style="background:var(--repeat)"></i>Un artículo</span>
+    <span><i class="sq" style="background:var(--student)"></i>Un artículo con estudiantes</span>
+  </p>
+  <svg id="themes" role="img" aria-label="Publicaciones por tema y año"></svg>
+
+  <h2>Red de colaboración</h2>
+  <p>Yo no aparezco como nodo, porque estoy en todas las publicaciones. Puedes acercar y mover los nodos.</p>
+  <p class="legend">
+    <span><i style="background:var(--student)"></i>Estudiante</span>
+    <span><i style="background:var(--repeat)"></i>Colaborador recurrente</span>
+    <span><i style="background:var(--once)"></i>Una sola vez</span>
+    <span><i class="sq"></i>Artículo (más claro, más antiguo)</span>
+  </p>
+  <p id="count"></p>
+  <svg id="network" role="img" aria-label="Red de artículos y coautores"></svg>
+
+  <h2>Autores en el tiempo</h2>
+  <svg id="timeline" role="img" aria-label="Publicaciones por coautor y año"></svg>
+  <button id="more"></button>
+
+  <div id="details" aria-live="polite" hidden></div>
+  <div id="tip" hidden></div>
+</main>

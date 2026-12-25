@@ -1,0 +1,39 @@
+<main id="pubmap">
+  <p><a href="/en/publications/">← List of publications</a></p>
+  <h1>Topics and collaboration</h1>
+  <p>What I have worked on, and with whom, since 2014. Select a paper, a topic or an author to see the publications.</p>
+  <div class="controls">
+    <label>From <input type="range" id="from"> <output id="from-out"></output></label>
+    <label>To <input type="range" id="to"> <output id="to-out"></output></label>
+    <button id="play">▶ Play evolution</button>
+    <select id="theme" aria-label="Topic"><option value="">All topics</option></select>
+    <label><input type="checkbox" id="students"> With students</label>
+    <input type="search" id="search" placeholder="Search author or title" aria-label="Search author or title">
+    <button id="reset">Reset</button>
+  </div>
+
+  <h2>Topics over time</h2>
+  <p class="legend">
+    <span><i class="sq" style="background:var(--repeat)"></i>A paper</span>
+    <span><i class="sq" style="background:var(--student)"></i>A paper with students</span>
+  </p>
+  <svg id="themes" role="img" aria-label="Publications by topic and year"></svg>
+
+  <h2>Collaboration network</h2>
+  <p>I am not shown as a node, because I am in every publication. You can zoom and drag the nodes.</p>
+  <p class="legend">
+    <span><i style="background:var(--student)"></i>Student</span>
+    <span><i style="background:var(--repeat)"></i>Recurring coauthor</span>
+    <span><i style="background:var(--once)"></i>One-time coauthor</span>
+    <span><i class="sq"></i>Paper (lighter is older)</span>
+  </p>
+  <p id="count"></p>
+  <svg id="network" role="img" aria-label="Network of papers and coauthors"></svg>
+
+  <h2>Authors over time</h2>
+  <svg id="timeline" role="img" aria-label="Publications by coauthor and year"></svg>
+  <button id="more"></button>
+
+  <div id="details" aria-live="polite" hidden></div>
+  <div id="tip" hidden></div>
+</main>
