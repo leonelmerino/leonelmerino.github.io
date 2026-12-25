@@ -8,7 +8,9 @@
 #pubmap #network { border: 1px solid var(--line); border-radius: 8px; touch-action: none; }
 #pubmap .edge { stroke: #b9c2cc; stroke-width: .8; }
 #pubmap .edge.dim { stroke-opacity: .15; }
-#pubmap .paper rect { fill: #333; }
+#pubmap .paper .body { fill: #333; }
+#pubmap .paper .cites { fill: #8e44ad; }
+#pubmap .paper .gap { fill: #fff; }
 #pubmap .author circle { stroke: #fff; stroke-width: 1; }
 #pubmap .author.student circle, #pubmap .row.student circle { fill: var(--student); }
 #pubmap .author.repeat circle, #pubmap .row.repeat circle { fill: var(--repeat); }
@@ -16,7 +18,7 @@
 #pubmap .paper, #pubmap .author, #pubmap .row, #pubmap .paper-mark, #pubmap .theme-name { cursor: pointer; }
 #pubmap .author text { font-size: 9px; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
 #pubmap .dim { opacity: .12; }
-#pubmap .selected circle, #pubmap .selected rect { stroke: #111; stroke-width: 2.5; }
+#pubmap .selected circle, #pubmap .selected rect:not(.cites, .gap) { stroke: #111; stroke-width: 2.5; }
 #pubmap .year { font-size: 11px; fill: var(--muted); text-anchor: middle; }
 #pubmap .name { font-size: 12px; text-anchor: end; }
 #pubmap .row .span, #pubmap .rule { stroke: var(--line); }
@@ -32,6 +34,7 @@
 #pubmap .legend span { margin-right: 14px; display: inline-block; }
 #pubmap .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
 #pubmap .legend i.sq { border-radius: 1px; background: #333; }
+#pubmap .legend i.cited { box-shadow: 0 0 0 3px #8e44ad; margin: 0 7px 0 3px; }
 #pubmap #details { position: fixed; left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto; background: #fff; border-top: 2px solid var(--repeat); box-shadow: 0 -4px 16px #0002; padding: 10px max(16px, calc(50% - 530px)); z-index: 150; }
 #pubmap #details ul { padding-left: 18px; margin: 8px 0 0; }
 #pubmap #details small { display: block; color: var(--muted); }

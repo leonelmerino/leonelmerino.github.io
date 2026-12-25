@@ -70,7 +70,7 @@
       ul.author__urls li, ul.author__urls li a { min-height: 26px; }
     }
   </style>
-  <link rel="stylesheet" href="/pubmap/style.css?v=1" />
+  <link rel="stylesheet" href="/pubmap/style.css?v=2" />
   <style>.wrapper.wide { display: block; }</style>
 </head>
 <body>
@@ -87,10 +87,10 @@
     }
     Promise.all([
       loadComponent('../../navbar.html',   'navbar-slot'),
-      loadComponent('explore-body.html?v=1', 'body-slot'),
+      loadComponent('explore-body.html?v=2', 'body-slot'),
     ]).then(async () => {
       // The page fragment must be in place before the visualisation starts.
-      for (const src of ['https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js', '/pubmap/data.js?v=1', '/pubmap/app.js?v=1']) {
+      for (const src of ['https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js', '/pubmap/data.js?v=4', '/pubmap/app.js?v=3']) {
         await new Promise((resolve, reject) => {
           document.body.appendChild(Object.assign(document.createElement('script'), { src, onload: resolve, onerror: reject }));
         });

@@ -1,7 +1,7 @@
 /* Themes, collaboration network and authors over time. Built on D3 v7.
    data.js is generated; do not edit it by hand. */
 (() => {
-const { papers, authors, self } = DATA;
+const { papers, authors, self, citesDate, citesSource } = DATA;
 const ES = document.documentElement.lang === 'es';
 const tr = (es, en) => ES ? es : en;
 if (!ES) {
@@ -19,6 +19,9 @@ const state = {
   selected: params.get('sel'), all: false
 };
 const $ = s => document.querySelector(s);
+// Citation border: width grows with the square root of the count; none for 0 or unknown.
+const border = p => p.cites ? 1 + .55 * Math.sqrt(p.cites) : 0;
+const cited = n => n == null ? tr('citas sin dato', 'citations unknown') : `${n} ${n === 1 ? tr('cita', 'citation') : tr('citas', 'citations')}`;
 const kind = a => a.student ? 'student' : a.papers > 1 ? 'repeat' : 'once';
 
 /* ---- controls ---- */
@@ -68,7 +71,7 @@ const radius = a => 4 + 4.2 * Math.sqrt(a.papers - 1);
 const sim = d3.forceSimulation(nodes)
   .force('link', d3.forceLink(links).id(d => d.id).distance(34).strength(.6))
   .force('charge', d3.forceManyBody().strength(-70).distanceMax(230))
-  .force('collide', d3.forceCollide(d => d.author ? radius(d.author) + (d.author.papers > 1 || d.author.student ? 15 : 4) : 8))
+  .force('collide', d3.forceCollide(d => d.author ? radius(d.author) + (d.author.papers > 1 || d.author.student ? 15 : 4) : 8 + border(d.paper)))
   .force('x', d3.forceX(W / 2).strength(.07))
   .force('y', d3.forceY(H / 2).strength(.11))
   .stop();
@@ -90,8 +93,12 @@ const node = stage.append('g').selectAll('g').data(nodes).join('g')
     .on('drag', (e, d) => { d.fx = e.x; d.fy = e.y; })
     .on('end', (e, d) => { if (!e.active) sim.alphaTarget(0); d.fx = d.fy = null; }));
 const age = d3.scaleLinear(YEARS, [.22, 1]);
-node.filter(d => d.paper).append('rect').attr('x', -5).attr('y', -4).attr('width', 10).attr('height', 8)
-  .attr('fill-opacity', d => age(d.paper.year));
+const square = (cls, pad) => node.filter(d => d.paper).append('rect').attr('class', cls)
+  .attr('x', d => -5 - pad(d.paper)).attr('y', d => -4 - pad(d.paper))
+  .attr('width', d => 10 + 2 * pad(d.paper)).attr('height', d => 8 + 2 * pad(d.paper));
+square('cites', border);
+square('gap', () => 0); // white backing, so the age opacity does not mix with the border colour
+square('body', () => 0).attr('fill-opacity', d => age(d.paper.year));
 node.filter(d => d.author).append('circle').attr('r', d => radius(d.author));
 node.filter(d => d.author && (d.author.papers > 1 || d.author.student)).append('text')
   .attr('dy', d => radius(d.author) + 10).text(d => d.author.name);
@@ -115,8 +122,9 @@ function tip(e, content) {
   t.style.left = Math.min(e.clientX + 12, innerWidth - 300) + 'px';
   t.style.top = e.clientY + 12 + 'px';
 }
-const paperTip = p => `<b>${esc(p.title)}</b><br>${p.year} · ${esc(p.theme)}`;
+const paperTip = p => `<b>${esc(p.title)}</b><br>${p.year} · ${esc(p.theme)}<br>${cited(p.cites)}`;
 const authorTip = a => `<b>${esc(a.name)}</b><br>${a.papers} ${a.papers === 1 ? tr('artículo', 'paper') : tr('artículos', 'papers')} · ${a.first === a.last ? a.first : a.first + '–' + a.last}`
+  + `<br>${cited(d3.sum(papers.filter(p => p.authors.includes(a.id)), p => p.cites))} ${tr('en estos artículos', 'on these papers')}`
   + (a.student ? `<br>${esc(a.student)}` : '') + (a.institutions.length ? `<br>${a.institutions.map(esc).join('<br>')}` : '');
 
 /* ---- filtering and linked selection ---- */
@@ -152,7 +160,7 @@ function update() {
   $('#from-out').textContent = state.from; $('#to-out').textContent = state.to;
   $('#from').value = state.from; $('#to').value = state.to;
   const people = new Set(shown.flatMap(p => p.authors).filter(a => a !== self));
-  $('#count').textContent = `${shown.length} ${tr('publicaciones', 'publications')} · ${people.size} ${tr('coautores', 'coauthors')} · ${[...people].filter(a => byAuthor.get(a).student).length} ${tr('estudiantes', 'students')}`;
+  $('#count').textContent = `${shown.length} ${tr('publicaciones', 'publications')} · ${people.size} ${tr('coautores', 'coauthors')} · ${[...people].filter(a => byAuthor.get(a).student).length} ${tr('estudiantes', 'students')} · ${cited(d3.sum(shown, p => p.cites))} (${citesSource}, ${citesDate})`;
   themesView(shown, focus);
   timeline(shown, lit, focus);
   details(shown, focus);
@@ -234,7 +242,7 @@ function details(shown, focus) {
   const title = type === 'a' ? authorTip(byAuthor.get(id)) : type === 't' ? `<b>${esc(id)}</b>` : type === 'p' ? '' : `<b>${focus.length} ${tr('resultados', 'results')}</b>`;
   box.innerHTML = `<button id="close">${tr('Cerrar', 'Close')}</button><div>${title}</div><ul>` + [...focus].sort((a, b) => b.year - a.year).map(p =>
     `<li>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}
-     <small>${p.year} · ${p.authors.map(a => esc(byAuthor.get(a).name)).join(', ')}</small></li>`).join('') + '</ul>';
+     <small>${p.year} · ${cited(p.cites)} · ${p.authors.map(a => esc(byAuthor.get(a).name)).join(', ')}</small></li>`).join('') + '</ul>';
   $('#close').onclick = () => { state.selected = null; state.query = ''; $('#search').value = ''; update(); };
 }
 
